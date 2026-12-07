@@ -252,7 +252,7 @@
 
     .hero-bio {
       margin: 0 0 22px;
-      max-width: 780px;
+      max-width: 790px;
       font-size: 15.8px;
       animation: fadeUp 0.65s ease 0.2s both;
     }
@@ -739,7 +739,7 @@
     <header class="hero">
       <div class="status-pill">
         <span class="pulse-dot"></span>
-        Applying for Fall 2027 PhD · LLM Post-Training, RL &amp; Multimodal Systems
+        Applying for Fall 2027 PhD · LLM Post-Training, RL &amp; Agentic Systems
       </div>
       <h1>Zhiheng Wang</h1>
       <p class="hero-sub">
@@ -747,10 +747,10 @@
       </p>
       <p class="hero-bio">
         I am a Master's student at <strong>Sun Yat-sen University</strong> (expected graduation: June 2027), working on
-        <strong>Multimodal LLM Post-Training</strong>, <strong>On-Policy Distillation &amp; RL Alignment</strong>,
-        <strong>Full-Duplex Speech Language Models</strong>, and <strong>Low-Latency Streaming Inference</strong>.
-        Drawing on strong mathematical optimization and control foundations, I design principled adaptation algorithms,
-        gradient-level diagnostics, and zero-overhead deployment methods for foundation models.
+        <strong>LLM &amp; VLM Post-Training</strong>, <strong>On-Policy Distillation &amp; RL Alignment</strong>,
+        <strong>Multi-Agent Reasoning</strong>, and <strong>Full-Duplex Speech Language Models</strong>.
+        Drawing on mathematical optimization and control foundations, I design principled adaptation algorithms,
+        gradient-level diagnostics, and reliable inference frameworks for foundation models.
       </p>
       <div class="hero-actions">
         <a class="btn-primary" href="mailto:wangzhh256@mail2.sysu.edu.cn">Email Me</a>
@@ -760,12 +760,12 @@
 
       <div class="metrics-grid">
         <div class="metric-card">
-          <div class="metric-val">NeurIPS &amp; KDD</div>
-          <div class="metric-label">2026 Top-Tier Acceptances</div>
+          <div class="metric-val">2&times; AAAI 2027</div>
+          <div class="metric-label">2nd-Author (OPD &amp; Multi-Agent)</div>
         </div>
         <div class="metric-card">
-          <div class="metric-val">Rank 1st</div>
-          <div class="metric-label">Undergraduate Major (SCUT)</div>
+          <div class="metric-val">NeurIPS &amp; KDD</div>
+          <div class="metric-label">2026 Top-Tier Acceptances</div>
         </div>
         <div class="metric-card">
           <div class="metric-val">National</div>
@@ -786,15 +786,19 @@
       <ul class="news-list">
         <li class="news-item">
           <span class="news-badge">2026</span>
+          <span>Two second-author papers—<strong>Hi-OPD</strong> (History-Aware On-Policy Distillation) and <strong>CAR-MAD</strong> (Multi-Agent Debate)—were accepted to <strong>AAAI 2027</strong>.</span>
+        </li>
+        <li class="news-item">
+          <span class="news-badge">2026</span>
           <span>Awarded the <strong>National Scholarship for Graduate Students</strong> at Sun Yat-sen University.</span>
         </li>
         <li class="news-item">
           <span class="news-badge">2026</span>
-          <span><strong>Visual-Advantage On-Policy Distillation (VA-OPD)</strong> for Qwen3-VL accepted to <strong>NeurIPS 2026</strong>.</span>
+          <span><strong>Visual-Advantage On-Policy Distillation (VA-OPD)</strong> for Qwen3-VL was accepted to <strong>NeurIPS 2026</strong>.</span>
         </li>
         <li class="news-item">
           <span class="news-badge">2026</span>
-          <span>First-author paper <strong>LEAP</strong> on LLM data acquisition accepted to <strong>ACM KDD 2026 (Research Track)</strong>.</span>
+          <span>First-author paper <strong>LEAP</strong> on LLM data acquisition was accepted to <strong>ACM KDD 2026 (Research Track)</strong>.</span>
         </li>
         <li class="news-item">
           <span class="news-badge">2026</span>
@@ -808,28 +812,41 @@
       <div class="section-header">
         <h2>Publications &amp; Manuscripts</h2>
         <div class="filter-bar" id="filterBar">
-          <button class="filter-btn active" data-filter="all">All (5)</button>
-          <button class="filter-btn" data-filter="llm">LLM &amp; VLM</button>
-          <button class="filter-btn" data-filter="posttrain">Post-Training &amp; PEFT</button>
-          <button class="filter-btn" data-filter="systems">Edge &amp; Systems</button>
+          <button class="filter-btn active" data-filter="all">All (7)</button>
+          <button class="filter-btn" data-filter="posttrain">Post-Training &amp; RL</button>
+          <button class="filter-btn" data-filter="agents">Agents &amp; Reasoning</button>
+          <button class="filter-btn" data-filter="systems">Multimodal &amp; Edge</button>
         </div>
       </div>
 
       <div class="pub-list" id="pubList">
-        <article class="pub-card" data-tags="llm posttrain">
+        <article class="pub-card" data-tags="posttrain agents">
           <div class="pub-top">
-            <span class="venue-pill preprint">Manuscript in Preparation · 2026</span>
-            <span class="tag-pill">Full-Duplex Speech</span>
-            <span class="tag-pill">Null-Space LoRA</span>
+            <span class="venue-pill">AAAI 2027</span>
+            <span class="tag-pill">On-Policy Distillation</span>
+            <span class="tag-pill">Math Reasoning</span>
           </div>
-          <h3 class="pub-title">Balanced Sym-OutNull for Full-Duplex Speech Adaptation</h3>
-          <div class="pub-authors"><strong>Zhiheng Wang</strong></div>
+          <h3 class="pub-title">Learning from the Best So Far: History-Aware On-Policy Distillation</h3>
+          <div class="pub-authors">Ruiqi Liu, <strong>Zhiheng Wang</strong>, Gengsheng Li, Ximo Zhu, Junkai Chen, Ruoxin Chen, Jialiang Shen, Boyi Sun, Yifan Wang, Shu Wu</div>
           <p class="pub-desc">
-            Diagnosed full-duplex PEFT failure modes across 337 Moshi modules and introduced a drop-in LoRA framework achieving 71.85% unseen-speaker F1 with near-base SpokenQA retention and zero folded latency overhead.
+            Proposed History-Aware On-Policy Distillation (Hi-OPD), leveraging validation feedback and the best-so-far student to adapt OPD training signals via peak extrapolation and state preservation, improving mathematical reasoning by 4.0 percentage points on average across seven benchmarks.
           </p>
         </article>
 
-        <article class="pub-card" data-tags="llm posttrain">
+        <article class="pub-card" data-tags="agents">
+          <div class="pub-top">
+            <span class="venue-pill">AAAI 2027</span>
+            <span class="tag-pill">Multi-Agent Debate</span>
+            <span class="tag-pill">LLM Reasoning</span>
+          </div>
+          <h3 class="pub-title">Not All Reasoning Methods Are Equal: Confidence-Adaptive Role-Memory Multi-Agent Debate</h3>
+          <div class="pub-authors">Tianle Hong, <strong>Zhiheng Wang</strong>, Zhixiang Liao, Xuehe Wang</div>
+          <p class="pub-desc">
+            Introduced CAR-MAD, combining Dual-Signal Fusion confidence scoring with Role-Differentiated Memory Prompting to protect reliable reasoning paths and mitigate majority suppression across six LLMs and five benchmarks.
+          </p>
+        </article>
+
+        <article class="pub-card" data-tags="posttrain systems">
           <div class="pub-top">
             <span class="venue-pill">NeurIPS 2026</span>
             <span class="tag-pill">VLM Distillation</span>
@@ -842,7 +859,7 @@
           </p>
         </article>
 
-        <article class="pub-card" data-tags="llm">
+        <article class="pub-card" data-tags="agents">
           <div class="pub-top">
             <span class="venue-pill">ACM KDD 2026 · Research Track</span>
             <span class="tag-pill">Data-Centric AI</span>
@@ -856,6 +873,19 @@
           <div class="pub-links">
             <a href="https://drive.google.com/file/d/1wR6qfVROWPSGqIkV--XzBfsmUhnu5dSV/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Read PDF &nearr;</a>
           </div>
+        </article>
+
+        <article class="pub-card" data-tags="posttrain systems">
+          <div class="pub-top">
+            <span class="venue-pill preprint">Manuscript in Preparation · 2026</span>
+            <span class="tag-pill">Full-Duplex Speech</span>
+            <span class="tag-pill">Null-Space LoRA</span>
+          </div>
+          <h3 class="pub-title">Balanced Sym-OutNull for Full-Duplex Speech Adaptation</h3>
+          <div class="pub-authors"><strong>Zhiheng Wang</strong></div>
+          <p class="pub-desc">
+            Diagnosed full-duplex PEFT failure modes across 337 Moshi modules and introduced a drop-in LoRA framework achieving 71.85% unseen-speaker F1 with near-base SpokenQA retention and zero folded latency overhead.
+          </p>
         </article>
 
         <article class="pub-card" data-tags="posttrain">
@@ -936,12 +966,12 @@
       </div>
       <div class="tool-grid">
         <div class="tool-card">
-          <div class="tool-title">Speech &amp; LLM Post-Training</div>
+          <div class="tool-title">LLM Post-Training &amp; Agents</div>
           <div class="tool-tags">
-            <span class="skill-chip">Full-Duplex Turn-Taking</span>
             <span class="skill-chip">On-Policy &amp; Self-Distillation</span>
-            <span class="skill-chip">RLHF / DPO</span>
-            <span class="skill-chip">LoRA Alignment</span>
+            <span class="skill-chip">RLHF / DPO &amp; LoRA</span>
+            <span class="skill-chip">Multi-Agent Debate</span>
+            <span class="skill-chip">Full-Duplex Turn-Taking</span>
             <span class="skill-chip">Moshi / Qwen3 / Qwen3-VL</span>
           </div>
         </div>
@@ -988,7 +1018,7 @@
             <span class="exp-date">Sep. 2020 – Jun. 2024</span>
           </div>
           <div class="exp-sub">
-            B.E. in Industrial Engineering · Guangzhou, China · <strong>Rank: 1st in Major</strong>
+            B.E. in Industrial Engineering · Guangzhou, China
           </div>
           <div style="font-size: 13.8px; color: var(--muted);">
             <em>Core Coursework:</em> Operations Research, Stochastic Dynamic Programming, Convex Optimization, Linear Programming, Game Theory.
@@ -1006,7 +1036,7 @@
           <span class="exp-date">2025</span>
         </li>
         <li class="award-item">
-          <span><strong>GAC Scholarship</strong> (1st in Major, RMB 20,000) · South China University of Technology</span>
+          <span><strong>GAC Scholarship</strong> (1st in Annual Comprehensive Evaluation, RMB 20,000) · South China University of Technology</span>
           <span class="exp-date">2023</span>
         </li>
       </ul>
