@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zhiheng Wang | Sun Yat-sen University</title>
+  <style>
+    :root {
+      --primary: #0f3c73;
+      --accent: #2b6cb0;
+      --text: #1e293b;
+      --muted: #5a6473;
+      --bg: #ffffff;
+      --surface: #f5f8fc;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 44px 20px 72px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 15.5px;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 32px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .bio {
+      margin: 0 0 12px;
+    }
+
+    .status-banner {
+      display: inline-block;
+      margin: 4px 0 16px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border-left: 3px solid var(--primary);
+      border-radius: 4px;
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .link-pill {
+      display: inline-block;
+      padding: 5px 13px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--primary);
+      background: #fff;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .link-pill:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    h3.subhead {
+      margin: 20px 0 12px;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    /* News */
+    .news-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .news-list li {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .news-date {
+      min-width: 58px;
+      font-weight: 600;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Toolbelt Grid */
+    .toolbelt {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .tool-card-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .tool-card ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13.8px;
+      color: var(--text);
+    }
+    .tool-card li {
+      margin-bottom: 3px;
+    }
+
+    /* Publications */
+    .pub-item {
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .pub-title {
+      font-weight: 650;
+      font-size: 15.8px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .pub-authors {
+      font-size: 14.3px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .pub-authors strong {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .pub-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+    }
+    .venue {
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .venue.preprint {
+      background: #475569;
+    }
+    .tag {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #d5e2f2;
+      padding: 1px 7px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pdf-link {
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-left: 2px;
+    }
+    .pub-desc {
+      margin: 0;
+      font-size: 14.2px;
+      color: var(--muted);
+    }
+
+    /* Experience & Education */
+    .entry {
+      margin-bottom: 18px;
+    }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .entry-title {
+      font-weight: 650;
+      font-size: 15.8px;
+      color: var(--text);
+    }
+    .entry-date {
+      font-size: 14px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .entry-sub {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin: 2px 0 6px;
+    }
+    .highlight {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .detail-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+    }
+    .detail-list li {
+      margin-bottom: 5px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 680px) {
+      .toolbelt {
+        grid-template-columns: 1fr;
+      }
+      body {
+        padding: 28px 16px 56px;
+      }
+      h1 {
+        font-size: 27px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ===== HEADER ===== -->
+    <header>
+      <h1>Zhiheng Wang</h1>
+      <p class="subtitle">
+        M.S. Candidate in Computer Science &amp; Technology · School of Artificial Intelligence, Sun Yat-sen University
+      </p>
+      <p class="bio">
+        I am a Master's student at Sun Yat-sen University (expected graduation: June 2027). My research focuses on
+        <strong>Multimodal LLM Post-Training</strong>, <strong>On-Policy Distillation &amp; RL Alignment</strong>,
+        <strong>Full-Duplex Speech Language Models</strong>, and <strong>Low-Latency Streaming Inference</strong>.
+        Building on strong quantitative optimization foundations, I design principled adaptation algorithms,
+        gradient-level diagnostics, and zero-overhead deployment methods for foundation models.
+      </p>
+      <div class="status-banner">
+        <strong>Prospective PhD Applicant (Fall 2027):</strong> Seeking PhD opportunities in LLM Post-Training, RL, and Multimodal / Agentic Systems.
+      </div>
+      <div class="links">
+        <a class="link-pill" href="mailto:wangzhh256@mail2.sysu.edu.cn">Email: wangzhh256@mail2.sysu.edu.cn</a>
+        <a class="link-pill" href="CV.pdf" target="_blank">Curriculum Vitae (PDF)</a>
+      </div>
+    </header>
+
+    <!-- ===== NEWS ===== -->
+    <section>
+      <h2>News</h2>
+      <ul class="news-list">
+        <li>
+          <span class="news-date">2026</span>
+          <span>Awarded the <strong>National Scholarship for Graduate Students</strong> at Sun Yat-sen University.</span>
+        </li>
+        <li>
+          <span class="news-date">2026</span>
+          <span><strong>Visual-Advantage On-Policy Distillation (VA-OPD)</strong> for Qwen3-VL was accepted to <strong>NeurIPS 2026</strong>.</span>
+        </li>
+        <li>
+          <span class="news-date">2026</span>
+          <span>First-author paper <strong>LEAP</strong> on LLM data acquisition was accepted to <strong>ACM KDD 2026 (Research Track)</strong>.</span>
+        </li>
+        <li>
+          <span class="news-date">2026</span>
+          <span>Completed research internship at <strong>Coohom Frontier Research Institute</strong> on multimodal on-policy distillation.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== PUBLICATIONS & MANUSCRIPTS ===== -->
+    <section>
+      <h2>Publications &amp; Manuscripts</h2>
+
+      <h3 class="subhead">Accepted Publications</h3>
+
+      <div class="pub-item">
+        <div class="pub-title">LEAP: Learning-Dynamics-Guided Open-Loop Pricing for LLM Data Acquisition</div>
+        <div class="pub-authors"><strong>Zhiheng Wang</strong>, Xuehe Wang</div>
+        <div class="pub-meta">
+          <span class="venue">ACM KDD 2026 (Research Track)</span>
+          <span class="tag">Data-Centric AI</span>
+          <span class="tag">Stackelberg Game</span>
+          <a class="pdf-link" href="https://drive.google.com/file/d/1wR6qfVROWPSGqIkV--XzBfsmUhnu5dSV/view?usp=drive_link" target="_blank">[PDF]</a>
+        </div>
+        <p class="pub-desc">
+          Modeled LLM training dynamics and data acquisition as a Stackelberg game via Bellman equations, yielding a closed-form pricing schedule that outperforms reactive bandit baselines.
+        </p>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title">Visual-Advantage On-Policy Distillation for Vision-Language Models</div>
+        <div class="pub-authors">Ruiqi Liu, Xiaolei Lv, Gengsheng Li, Ximo Zhu, <strong>Zhiheng Wang</strong>, et al.</div>
+        <div class="pub-meta">
+          <span class="venue">NeurIPS 2026</span>
+          <span class="tag">VLM Distillation</span>
+          <span class="tag">On-Policy RL</span>
+        </div>
+        <p class="pub-desc">
+          Proposed VA-OPD to counter visual supervision dilution in VLMs (Qwen3-VL), outperforming standard RL baselines across multimodal reasoning benchmarks.
+        </p>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title">D-LoRA: Training-Time Purity for Controllable Style-Content Disentanglement in Diffusion LoRAs</div>
+        <div class="pub-authors"><strong>Zhiheng Wang</strong>, Zhixiang Liao, Jiawen Zhao, Yunxiao Shan</div>
+        <div class="pub-meta">
+          <span class="venue">ICARCV 2026 (Invited Session)</span>
+          <span class="tag">PEFT</span>
+          <span class="tag">LoRA Disentanglement</span>
+          <a class="pdf-link" href="https://pcnlxajg4dka.feishu.cn/file/L7nDbvM1SoDIVgxO7p9cfrODnrc?from=from_copylink" target="_blank">[PDF]</a>
+        </div>
+        <p class="pub-desc">
+          Resolved synergy-antagonism bottlenecks in generative LoRA merging to improve controllable style-content disentanglement.
+        </p>
+      </div>
+
+      <div class="pub-item">
+        <div class="pub-title">Sleeper-Encoded Localization Method: A Mileage Precision Localization Approach for Railway Maintenance</div>
+        <div class="pub-authors"><strong>Zhiheng Wang</strong>*, Shujie Sun*, et al.</div>
+        <div class="pub-meta">
+          <span class="venue">IEEE Sensors Journal (JCR Q1), 2025</span>
+          <span class="tag">Edge Inference</span>
+          <span class="tag">State Filtering</span>
+          <a class="pdf-link" href="https://drive.google.com/file/d/1D6GpvOVJ7Z0rC0a1BC8YJQyofpRDVUWe/view?usp=drive_link" target="_blank">[PDF]</a>
+        </div>
+        <p class="pub-desc">
+          Eliminated inter-frame 3D inference redundancy on resource-constrained edge devices via temporal topological filtering, achieving ~10&times; real-time speedup with bounded error.
+        </p>
+      </div>
+
+      <h3 class="subhead">Manuscript</h3>
+
+      <div class="pub-item">
+        <div class="pub-title">Balanced Sym-OutNull for Full-Duplex Speech Adaptation</div>
+        <div class="pub-authors"><strong>Zhiheng Wang</strong></div>
+        <div class="pub-meta">
+          <span class="venue preprint">First-Author Manuscript, 2026</span>
+          <span class="tag">Full-Duplex Speech</span>
+          <span class="tag">Null-Space LoRA</span>
+          <a class="pdf-link" href="https://drive.google.com/file/d/1MIccfdDVTEddbHGz1YQeGBBk7547Mtpx/view?usp=drive_link" target="_blank">[PDF]</a>
+        </div>
+        <p class="pub-desc">
+          Diagnosed full-duplex PEFT failure modes across 337 Moshi modules and introduced a drop-in LoRA framework achieving 71.85% unseen-speaker F1 with near-base SpokenQA retention and zero folded latency overhead.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== RESEARCH & INTERNSHIP EXPERIENCE ===== -->
+    <section>
+      <h2>Research &amp; Internship Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Full-Duplex Speech Language Model Post-Training</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <div class="entry-sub">First-Author Research, Sun Yat-sen University</div>
+        <ul class="detail-list">
+          <li>
+            <strong>Mechanism Diagnosis:</strong> Ran read-only gradient and activation probes across all 337 adapted modules of Moshi, uncovering three root causes of full-duplex PEFT failure: temporal gradient dilution (93.95% outside the 1 s decision window), output-side capability leakage vs. input-side feature collapse, and a flipping gradient-norm imbalance between interruption and backchannel branches.
+          </li>
+          <li>
+            <strong>Method &amp; Deployment:</strong> Proposed <em>Balanced Sym-OutNull</em>, combining decision-window semantic focus, 337-module output null-space protection, and norm-balanced symmetric updates with a master-precision AdamW step guard. Reached <strong>71.85% interaction F1</strong> (284 ms median stopping latency) on 200 unseen-speaker pairs (+7.38 pp over Vanilla, +12.16 pp over KL-Reg, +16.05 pp over InNull; Holm-significant) while retaining near-base unconditional SpokenQA (28.26% vs. 28.46%) and zero extra folded latency (21.83 ms/frame on A800).
+          </li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Coohom Frontier Research Institute</span>
+          <span class="entry-date">Jul. 2026 – Dec. 2026</span>
+        </div>
+        <div class="entry-sub">Multimodal LLM Research Intern (Advisor: Chief Scientist Zihan Zhou)</div>
+        <ul class="detail-list">
+          <li>
+            <strong>Multimodal On-Policy Distillation:</strong> Contributed to Visual-Advantage On-Policy Distillation (VA-OPD) on Qwen3-VL (<em>NeurIPS 2026</em>), leading theoretical analysis of the distillation objective and constructing multi-benchmark reasoning evaluations to mitigate visual supervision dilution in long-sequence generation.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== TECHNICAL TOOLBELT ===== -->
+    <section>
+      <h2>Technical Toolbelt</h2>
+      <div class="toolbelt">
+        <div class="tool-card">
+          <div class="tool-card-title">Speech &amp; LLM Post-Training</div>
+          <ul>
+            <li>Full-Duplex Turn-Taking</li>
+            <li>On-Policy &amp; Self-Distillation</li>
+            <li>RLHF / DPO &amp; LoRA Alignment</li>
+            <li>Moshi, Qwen3 &amp; Qwen3-VL</li>
+          </ul>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-title">Mathematical Foundations</div>
+          <ul>
+            <li>Null-Space &amp; Gradient Surgery</li>
+            <li>Stochastic Dynamic Programming</li>
+            <li>Partially Observable MDPs</li>
+            <li>Stackelberg &amp; Convex Optimization</li>
+          </ul>
+        </div>
+        <div class="tool-card">
+          <div class="tool-card-title">Engineering &amp; Evaluation</div>
+          <ul>
+            <li>PyTorch, Transformers &amp; TRL</li>
+            <li>DeepSpeed / FSDP Training</li>
+            <li>Real-Time Edge Acceleration</li>
+            <li>Bootstrap &amp; McNemar Audits</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EDUCATION ===== -->
+    <section>
+      <h2>Education</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Sun Yat-sen University (SYSU)</span>
+          <span class="entry-date">Sep. 2024 – Jun. 2027 (Expected)</span>
+        </div>
+        <div class="entry-sub">
+          M.S. in Computer Science and Technology, School of Artificial Intelligence · Zhuhai, China · <span class="highlight">National Scholarship (2026)</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-title">South China University of Technology (SCUT)</span>
+          <span class="entry-date">Sep. 2020 – Jun. 2024</span>
+        </div>
+        <div class="entry-sub">
+          B.E. in Industrial Engineering · Guangzhou, China · <span class="highlight">Rank: 1st in Major</span>
+        </div>
+        <div class="entry-sub" style="font-size: 13.8px;">
+          <em>Core Coursework:</em> Operations Research, Stochastic Dynamic Programming, Convex Optimization, Linear Programming, Game Theory.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HONORS & AWARDS ===== -->
+    <section>
+      <h2>Selected Honors &amp; Awards</h2>
+      <ul class="detail-list" style="margin-top: 0;">
+        <li><strong>National Scholarship for Graduate Students</strong> · Sun Yat-sen University (2026)</li>
+        <li><strong>Best Paper Award</strong> (Hengfeng Gong, <strong>Zhiheng Wang</strong>, et al.) · GIIC 2025 (2025)</li>
+        <li><strong>GAC Scholarship</strong> (1st in Major, RMB 20,000) · South China University of Technology (2023)</li>
+      </ul>
+    </section>
+
+    <footer>
+      Zhiheng Wang · Guangdong, China · Last updated Dec 2026
+    </footer>
+  </div>
+</body>
+</html>
