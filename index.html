@@ -1,35 +1,188 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zhiheng Wang | Sun Yat-sen University</title>
   <style>
     :root {
-      --primary: #0f3c73;
-      --accent: #2b6cb0;
-      --text: #1e293b;
-      --muted: #5a6473;
       --bg: #ffffff;
-      --surface: #f5f8fc;
+      --bg-soft: #f6f9fc;
+      --card: rgba(255, 255, 255, 0.85);
+      --nav-bg: rgba(255, 255, 255, 0.78);
+      --primary: #0f3c73;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --text: #0f172a;
+      --muted: #526075;
       --border: #e2e8f0;
+      --shadow: 0 8px 30px rgba(15, 60, 115, 0.06);
+      --shadow-hover: 0 14px 36px rgba(37, 99, 235, 0.12);
+      --orb-1: rgba(37, 99, 235, 0.11);
+      --orb-2: rgba(14, 165, 233, 0.10);
+      --status-bg: #ecfdf5;
+      --status-border: #a7f3d0;
+      --status-text: #065f46;
+      --status-dot: #10b981;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-soft: #111a2e;
+      --card: rgba(17, 26, 46, 0.82);
+      --nav-bg: rgba(11, 17, 32, 0.78);
+      --primary: #93c5fd;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      --shadow-hover: 0 14px 36px rgba(59, 130, 246, 0.22);
+      --orb-1: rgba(59, 130, 246, 0.16);
+      --orb-2: rgba(56, 189, 248, 0.12);
+      --status-bg: rgba(16, 185, 129, 0.12);
+      --status-border: rgba(16, 185, 129, 0.35);
+      --status-text: #6ee7b7;
+      --status-dot: #34d399;
     }
 
     * { box-sizing: border-box; }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      padding: 44px 20px 72px;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.65;
+      line-height: 1.68;
       font-size: 15.5px;
+      transition: background 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
     }
 
-    .container {
-      max-width: 840px;
+    /* Ambient floating gradient orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -160px;
+      right: -120px;
+      background: var(--orb-1);
+    }
+    .orb-2 {
+      width: 440px;
+      height: 440px;
+      bottom: -140px;
+      left: -120px;
+      background: var(--orb-2);
+      animation-delay: -6s;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-35px, 30px) scale(1.08); }
+    }
+
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent), #06b6d4);
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky glassmorphic navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+    .nav-inner {
+      max-width: 900px;
       margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-brand {
+      font-weight: 750;
+      font-size: 16px;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 46px 22px 84px;
     }
 
     a {
@@ -40,86 +193,186 @@
       text-decoration: underline;
     }
 
-    /* Header */
-    header {
-      margin-bottom: 32px;
+    /* Hero section */
+    .hero {
+      padding: 16px 0 36px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: var(--status-bg);
+      border: 1px solid var(--status-border);
+      color: var(--status-text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      animation: fadeUp 0.6s ease both;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--status-dot);
+      position: relative;
+    }
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid var(--status-dot);
+      animation: pulseRing 2s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 65%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: fadeUp 0.65s ease 0.08s both;
     }
 
-    .subtitle {
-      margin: 0 0 14px;
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 16.5px;
       color: var(--muted);
-      font-size: 15.5px;
+      font-weight: 500;
+      animation: fadeUp 0.65s ease 0.14s both;
     }
 
-    .bio {
-      margin: 0 0 12px;
+    .hero-bio {
+      margin: 0 0 22px;
+      max-width: 780px;
+      font-size: 15.8px;
+      animation: fadeUp 0.65s ease 0.2s both;
     }
 
-    .status-banner {
-      display: inline-block;
-      margin: 4px 0 16px;
-      padding: 6px 12px;
-      background: var(--surface);
-      border-left: 3px solid var(--primary);
-      border-radius: 4px;
-      font-size: 14.5px;
-      color: var(--text);
-    }
-
-    .links {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 8px;
+      animation: fadeUp 0.65s ease 0.26s both;
     }
 
-    .link-pill {
-      display: inline-block;
-      padding: 5px 13px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #ffffff;
       font-size: 14px;
-      font-weight: 500;
-      color: var(--primary);
-      background: #fff;
-      transition: background 0.15s, border-color 0.15s;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
     }
-    .link-pill:hover {
-      background: var(--surface);
-      border-color: var(--accent);
+    [data-theme="dark"] .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
       text-decoration: none;
     }
 
-    /* Sections */
-    section {
-      margin-top: 32px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
-    }
-
-    h2 {
-      margin: 0 0 16px;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -0.01em;
-    }
-
-    h3.subhead {
-      margin: 20px 0 12px;
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      background: var(--card);
+      color: var(--text);
       font-size: 14px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    /* Highlight Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+      animation: fadeUp 0.7s ease 0.32s both;
+    }
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .metric-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+    .metric-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .metric-label {
+      font-size: 12.8px;
       color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections & Scroll Reveal */
+    section {
+      margin-top: 48px;
+      scroll-margin-top: 76px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 750;
+      color: var(--primary);
+      letter-spacing: -0.02em;
     }
 
     /* News */
@@ -127,408 +380,712 @@
       list-style: none;
       padding: 0;
       margin: 0;
+      display: grid;
+      gap: 10px;
     }
-    .news-list li {
+    .news-item {
       display: flex;
+      align-items: baseline;
       gap: 14px;
-      margin-bottom: 8px;
-      font-size: 15px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-soft);
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .news-date {
-      min-width: 58px;
-      font-weight: 600;
-      color: var(--primary);
+    .news-item:hover {
+      border-color: var(--border);
+      transform: translateX(4px);
+    }
+    .news-badge {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 9px;
+      border-radius: 6px;
       flex-shrink: 0;
     }
 
-    /* Toolbelt Grid */
-    .toolbelt {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 14px;
+    /* Publication Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .tool-card {
-      background: var(--surface);
+    .filter-btn {
+      appearance: none;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 16px;
+      background: var(--card);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
-    .tool-card-title {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--primary);
-      margin-bottom: 8px;
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
-    .tool-card ul {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 13.8px;
-      color: var(--text);
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
     }
-    .tool-card li {
-      margin-bottom: 3px;
+    [data-theme="dark"] .filter-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
     }
 
-    /* Publications */
-    .pub-item {
-      margin-bottom: 18px;
-      padding: 14px 16px;
+    /* Publication Cards */
+    .pub-list {
+      display: grid;
+      gap: 16px;
+    }
+    .pub-card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fff;
+      border-radius: 13px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .pub-title {
-      font-weight: 650;
-      font-size: 15.8px;
-      color: var(--text);
-      margin-bottom: 4px;
+    .pub-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
     }
-    .pub-authors {
-      font-size: 14.3px;
-      color: var(--muted);
-      margin-bottom: 6px;
+    .pub-card.hidden {
+      display: none;
     }
-    .pub-authors strong {
-      color: var(--text);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    .pub-meta {
+    .pub-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
-      font-size: 13.5px;
+      margin-bottom: 8px;
     }
-    .venue {
+    .venue-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
       background: var(--primary);
       color: #fff;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 12.5px;
     }
-    .venue.preprint {
+    [data-theme="dark"] .venue-pill {
+      background: #1d4ed8;
+    }
+    .venue-pill.preprint {
       background: #475569;
     }
-    .tag {
-      background: var(--surface);
-      color: var(--primary);
-      border: 1px solid #d5e2f2;
-      padding: 1px 7px;
-      border-radius: 4px;
+    .tag-pill {
       font-size: 12px;
       font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
     }
-    .pdf-link {
-      font-weight: 600;
-      font-size: 13.5px;
-      margin-left: 2px;
+    .pub-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 5px;
+      line-height: 1.4;
     }
-    .pub-desc {
-      margin: 0;
+    .pub-authors {
       font-size: 14.2px;
       color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .pub-authors strong {
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .pub-desc {
+      font-size: 14.3px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .pub-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 650;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--primary);
+      transition: all 0.2s;
+    }
+    .pub-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
     }
 
-    /* Experience & Education */
-    .entry {
-      margin-bottom: 18px;
+    /* Experience Timeline */
+    .timeline {
+      display: grid;
+      gap: 18px;
     }
-    .entry-header {
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .exp-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .exp-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: 8px;
     }
-    .entry-title {
-      font-weight: 650;
-      font-size: 15.8px;
+    .exp-title {
+      font-size: 16.5px;
+      font-weight: 700;
       color: var(--text);
     }
-    .entry-date {
-      font-size: 14px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-    .entry-sub {
-      font-size: 14.5px;
-      color: var(--muted);
-      margin: 2px 0 6px;
-    }
-    .highlight {
-      color: var(--primary);
+    .exp-date {
+      font-size: 13.5px;
       font-weight: 600;
+      color: var(--accent);
     }
-    .detail-list {
-      margin: 6px 0 0;
+    .exp-sub {
+      font-size: 14.2px;
+      color: var(--muted);
+      margin: 3px 0 10px;
+    }
+    .exp-list {
+      margin: 0;
       padding-left: 18px;
-      font-size: 14.5px;
+      font-size: 14.6px;
     }
-    .detail-list li {
-      margin-bottom: 5px;
+    .exp-list li {
+      margin-bottom: 7px;
+    }
+
+    /* Toolbelt */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .tool-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .skill-chip {
+      font-size: 12.8px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Education & Honors */
+    .edu-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+    }
+    .award-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .award-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     footer {
-      margin-top: 48px;
-      padding-top: 16px;
+      margin-top: 64px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
       text-align: center;
+      font-size: 13.2px;
+      color: var(--muted);
     }
 
-    @media (max-width: 680px) {
-      .toolbelt {
-        grid-template-columns: 1fr;
-      }
-      body {
-        padding: 28px 16px 56px;
-      }
-      h1 {
-        font-size: 27px;
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .tool-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 32px; }
+    }
+
+    /* Print / Save as PDF clean styling */
+    @media print {
+      nav, .ambient-bg, .progress-bar, .filter-bar, .hero-actions, .toast { display: none !important; }
+      body { background: #fff !important; color: #000 !important; font-size: 11.5pt; }
+      .container { padding: 0; max-width: 100%; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+      .pub-card, .exp-card, .edu-card, .metric-card, .tool-card {
+        box-shadow: none !important;
+        break-inside: avoid;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
 
-    <!-- ===== HEADER ===== -->
-    <header>
+  <!-- ===== STICKY NAVIGATION ===== -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">Zhiheng Wang</a>
+      <div class="nav-links">
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Toolbelt</a>
+        <a href="#education">Education</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="window.print()" title="Print or Save as PDF">PDF View</button>
+        <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light Theme">Dark</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        Applying for Fall 2027 PhD · LLM Post-Training, RL &amp; Multimodal Systems
+      </div>
       <h1>Zhiheng Wang</h1>
-      <p class="subtitle">
+      <p class="hero-sub">
         M.S. Candidate in Computer Science &amp; Technology · School of Artificial Intelligence, Sun Yat-sen University
       </p>
-      <p class="bio">
-        I am a Master's student at Sun Yat-sen University (expected graduation: June 2027). My research focuses on
+      <p class="hero-bio">
+        I am a Master's student at <strong>Sun Yat-sen University</strong> (expected graduation: June 2027), working on
         <strong>Multimodal LLM Post-Training</strong>, <strong>On-Policy Distillation &amp; RL Alignment</strong>,
         <strong>Full-Duplex Speech Language Models</strong>, and <strong>Low-Latency Streaming Inference</strong>.
-        Building on strong quantitative optimization foundations, I design principled adaptation algorithms,
+        Drawing on strong mathematical optimization and control foundations, I design principled adaptation algorithms,
         gradient-level diagnostics, and zero-overhead deployment methods for foundation models.
       </p>
-      <div class="status-banner">
-        <strong>Prospective PhD Applicant (Fall 2027):</strong> Seeking PhD opportunities in LLM Post-Training, RL, and Multimodal / Agentic Systems.
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:wangzhh256@mail2.sysu.edu.cn">Email Me</a>
+        <button class="btn-secondary" id="copyEmailBtn">Copy Email Address</button>
+        <button class="btn-secondary" onclick="window.print()">Save Page as PDF</button>
       </div>
-      <div class="links">
-        <a class="link-pill" href="mailto:wangzhh256@mail2.sysu.edu.cn">Email: wangzhh256@mail2.sysu.edu.cn</a>
-        <a class="link-pill" href="CV.pdf" target="_blank">Curriculum Vitae (PDF)</a>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val">NeurIPS &amp; KDD</div>
+          <div class="metric-label">2026 Top-Tier Acceptances</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">Rank 1st</div>
+          <div class="metric-label">Undergraduate Major (SCUT)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">National</div>
+          <div class="metric-label">Graduate Scholarship (2026)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">71.85% F1</div>
+          <div class="metric-label">Moshi Full-Duplex Zero-Overhead</div>
+        </div>
       </div>
     </header>
 
     <!-- ===== NEWS ===== -->
-    <section>
-      <h2>News</h2>
+    <section id="news" class="reveal">
+      <div class="section-header">
+        <h2>News</h2>
+      </div>
       <ul class="news-list">
-        <li>
-          <span class="news-date">2026</span>
+        <li class="news-item">
+          <span class="news-badge">2026</span>
           <span>Awarded the <strong>National Scholarship for Graduate Students</strong> at Sun Yat-sen University.</span>
         </li>
-        <li>
-          <span class="news-date">2026</span>
-          <span><strong>Visual-Advantage On-Policy Distillation (VA-OPD)</strong> for Qwen3-VL was accepted to <strong>NeurIPS 2026</strong>.</span>
+        <li class="news-item">
+          <span class="news-badge">2026</span>
+          <span><strong>Visual-Advantage On-Policy Distillation (VA-OPD)</strong> for Qwen3-VL accepted to <strong>NeurIPS 2026</strong>.</span>
         </li>
-        <li>
-          <span class="news-date">2026</span>
-          <span>First-author paper <strong>LEAP</strong> on LLM data acquisition was accepted to <strong>ACM KDD 2026 (Research Track)</strong>.</span>
+        <li class="news-item">
+          <span class="news-badge">2026</span>
+          <span>First-author paper <strong>LEAP</strong> on LLM data acquisition accepted to <strong>ACM KDD 2026 (Research Track)</strong>.</span>
         </li>
-        <li>
-          <span class="news-date">2026</span>
-          <span>Completed research internship at <strong>Coohom Frontier Research Institute</strong> on multimodal on-policy distillation.</span>
+        <li class="news-item">
+          <span class="news-badge">2026</span>
+          <span>Completed multimodal LLM research internship at <strong>Coohom Frontier Research Institute</strong>.</span>
         </li>
       </ul>
     </section>
 
-    <!-- ===== PUBLICATIONS & MANUSCRIPTS ===== -->
-    <section>
-      <h2>Publications &amp; Manuscripts</h2>
-
-      <h3 class="subhead">Accepted Publications</h3>
-
-      <div class="pub-item">
-        <div class="pub-title">LEAP: Learning-Dynamics-Guided Open-Loop Pricing for LLM Data Acquisition</div>
-        <div class="pub-authors"><strong>Zhiheng Wang</strong>, Xuehe Wang</div>
-        <div class="pub-meta">
-          <span class="venue">ACM KDD 2026 (Research Track)</span>
-          <span class="tag">Data-Centric AI</span>
-          <span class="tag">Stackelberg Game</span>
-          <a class="pdf-link" href="https://drive.google.com/file/d/1wR6qfVROWPSGqIkV--XzBfsmUhnu5dSV/view?usp=drive_link" target="_blank">[PDF]</a>
+    <!-- ===== PUBLICATIONS ===== -->
+    <section id="publications" class="reveal">
+      <div class="section-header">
+        <h2>Publications &amp; Manuscripts</h2>
+        <div class="filter-bar" id="filterBar">
+          <button class="filter-btn active" data-filter="all">All (5)</button>
+          <button class="filter-btn" data-filter="llm">LLM &amp; VLM</button>
+          <button class="filter-btn" data-filter="posttrain">Post-Training &amp; PEFT</button>
+          <button class="filter-btn" data-filter="systems">Edge &amp; Systems</button>
         </div>
-        <p class="pub-desc">
-          Modeled LLM training dynamics and data acquisition as a Stackelberg game via Bellman equations, yielding a closed-form pricing schedule that outperforms reactive bandit baselines.
-        </p>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-title">Visual-Advantage On-Policy Distillation for Vision-Language Models</div>
-        <div class="pub-authors">Ruiqi Liu, Xiaolei Lv, Gengsheng Li, Ximo Zhu, <strong>Zhiheng Wang</strong>, et al.</div>
-        <div class="pub-meta">
-          <span class="venue">NeurIPS 2026</span>
-          <span class="tag">VLM Distillation</span>
-          <span class="tag">On-Policy RL</span>
-        </div>
-        <p class="pub-desc">
-          Proposed VA-OPD to counter visual supervision dilution in VLMs (Qwen3-VL), outperforming standard RL baselines across multimodal reasoning benchmarks.
-        </p>
-      </div>
+      <div class="pub-list" id="pubList">
+        <article class="pub-card" data-tags="llm posttrain">
+          <div class="pub-top">
+            <span class="venue-pill preprint">First-Author Manuscript · 2026</span>
+            <span class="tag-pill">Full-Duplex Speech</span>
+            <span class="tag-pill">Null-Space LoRA</span>
+          </div>
+          <h3 class="pub-title">Balanced Sym-OutNull for Full-Duplex Speech Adaptation</h3>
+          <div class="pub-authors"><strong>Zhiheng Wang</strong></div>
+          <p class="pub-desc">
+            Diagnosed full-duplex PEFT failure modes across 337 Moshi modules and introduced a drop-in LoRA framework achieving 71.85% unseen-speaker F1 with near-base SpokenQA retention and zero folded latency overhead.
+          </p>
+          <div class="pub-links">
+            <a href="https://drive.google.com/file/d/1MIccfdDVTEddbHGz1YQeGBBk7547Mtpx/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Read PDF &nearr;</a>
+          </div>
+        </article>
 
-      <div class="pub-item">
-        <div class="pub-title">D-LoRA: Training-Time Purity for Controllable Style-Content Disentanglement in Diffusion LoRAs</div>
-        <div class="pub-authors"><strong>Zhiheng Wang</strong>, Zhixiang Liao, Jiawen Zhao, Yunxiao Shan</div>
-        <div class="pub-meta">
-          <span class="venue">ICARCV 2026 (Invited Session)</span>
-          <span class="tag">PEFT</span>
-          <span class="tag">LoRA Disentanglement</span>
-          <a class="pdf-link" href="https://pcnlxajg4dka.feishu.cn/file/L7nDbvM1SoDIVgxO7p9cfrODnrc?from=from_copylink" target="_blank">[PDF]</a>
-        </div>
-        <p class="pub-desc">
-          Resolved synergy-antagonism bottlenecks in generative LoRA merging to improve controllable style-content disentanglement.
-        </p>
-      </div>
+        <article class="pub-card" data-tags="llm posttrain">
+          <div class="pub-top">
+            <span class="venue-pill">NeurIPS 2026</span>
+            <span class="tag-pill">VLM Distillation</span>
+            <span class="tag-pill">On-Policy RL</span>
+          </div>
+          <h3 class="pub-title">Visual-Advantage On-Policy Distillation for Vision-Language Models</h3>
+          <div class="pub-authors">Ruiqi Liu, Xiaolei Lv, Gengsheng Li, Ximo Zhu, <strong>Zhiheng Wang</strong>, et al.</div>
+          <p class="pub-desc">
+            Proposed VA-OPD to counter visual supervision dilution in VLMs (Qwen3-VL), outperforming standard RL baselines across multimodal reasoning benchmarks.
+          </p>
+        </article>
 
-      <div class="pub-item">
-        <div class="pub-title">Sleeper-Encoded Localization Method: A Mileage Precision Localization Approach for Railway Maintenance</div>
-        <div class="pub-authors"><strong>Zhiheng Wang</strong>*, Shujie Sun*, et al.</div>
-        <div class="pub-meta">
-          <span class="venue">IEEE Sensors Journal (JCR Q1), 2025</span>
-          <span class="tag">Edge Inference</span>
-          <span class="tag">State Filtering</span>
-          <a class="pdf-link" href="https://drive.google.com/file/d/1D6GpvOVJ7Z0rC0a1BC8YJQyofpRDVUWe/view?usp=drive_link" target="_blank">[PDF]</a>
-        </div>
-        <p class="pub-desc">
-          Eliminated inter-frame 3D inference redundancy on resource-constrained edge devices via temporal topological filtering, achieving ~10&times; real-time speedup with bounded error.
-        </p>
-      </div>
+        <article class="pub-card" data-tags="llm">
+          <div class="pub-top">
+            <span class="venue-pill">ACM KDD 2026 · Research Track</span>
+            <span class="tag-pill">Data-Centric AI</span>
+            <span class="tag-pill">Stackelberg Game</span>
+          </div>
+          <h3 class="pub-title">LEAP: Learning-Dynamics-Guided Open-Loop Pricing for LLM Data Acquisition</h3>
+          <div class="pub-authors"><strong>Zhiheng Wang</strong>, Xuehe Wang</div>
+          <p class="pub-desc">
+            Modeled LLM training dynamics and data acquisition as a Stackelberg game via Bellman equations, yielding a closed-form pricing schedule that outperforms reactive bandit baselines.
+          </p>
+          <div class="pub-links">
+            <a href="https://drive.google.com/file/d/1wR6qfVROWPSGqIkV--XzBfsmUhnu5dSV/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Read PDF &nearr;</a>
+          </div>
+        </article>
 
-      <h3 class="subhead">Manuscript</h3>
+        <article class="pub-card" data-tags="posttrain">
+          <div class="pub-top">
+            <span class="venue-pill">ICARCV 2026 · Invited Session</span>
+            <span class="tag-pill">PEFT</span>
+            <span class="tag-pill">LoRA Disentanglement</span>
+          </div>
+          <h3 class="pub-title">D-LoRA: Training-Time Purity for Controllable Style-Content Disentanglement in Diffusion LoRAs</h3>
+          <div class="pub-authors"><strong>Zhiheng Wang</strong>, Zhixiang Liao, Jiawen Zhao, Yunxiao Shan</div>
+          <p class="pub-desc">
+            Resolved synergy-antagonism bottlenecks in generative LoRA merging to improve controllable style-content disentanglement.
+          </p>
+          <div class="pub-links">
+            <a href="https://pcnlxajg4dka.feishu.cn/file/L7nDbvM1SoDIVgxO7p9cfrODnrc?from=from_copylink" target="_blank" rel="noopener noreferrer">Read PDF &nearr;</a>
+          </div>
+        </article>
 
-      <div class="pub-item">
-        <div class="pub-title">Balanced Sym-OutNull for Full-Duplex Speech Adaptation</div>
-        <div class="pub-authors"><strong>Zhiheng Wang</strong></div>
-        <div class="pub-meta">
-          <span class="venue preprint">First-Author Manuscript, 2026</span>
-          <span class="tag">Full-Duplex Speech</span>
-          <span class="tag">Null-Space LoRA</span>
-          <a class="pdf-link" href="https://drive.google.com/file/d/1MIccfdDVTEddbHGz1YQeGBBk7547Mtpx/view?usp=drive_link" target="_blank">[PDF]</a>
-        </div>
-        <p class="pub-desc">
-          Diagnosed full-duplex PEFT failure modes across 337 Moshi modules and introduced a drop-in LoRA framework achieving 71.85% unseen-speaker F1 with near-base SpokenQA retention and zero folded latency overhead.
-        </p>
+        <article class="pub-card" data-tags="systems">
+          <div class="pub-top">
+            <span class="venue-pill">IEEE Sensors Journal (JCR Q1) · 2025</span>
+            <span class="tag-pill">Edge Inference</span>
+            <span class="tag-pill">State Filtering</span>
+          </div>
+          <h3 class="pub-title">Sleeper-Encoded Localization Method: A Mileage Precision Localization Approach for Railway Maintenance</h3>
+          <div class="pub-authors"><strong>Zhiheng Wang</strong>*, Shujie Sun*, et al.</div>
+          <p class="pub-desc">
+            Eliminated inter-frame 3D inference redundancy on resource-constrained edge devices via temporal topological filtering, achieving ~10&times; real-time speedup with bounded error.
+          </p>
+          <div class="pub-links">
+            <a href="https://drive.google.com/file/d/1D6GpvOVJ7Z0rC0a1BC8YJQyofpRDVUWe/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Read PDF &nearr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ===== RESEARCH & INTERNSHIP EXPERIENCE ===== -->
-    <section>
-      <h2>Research &amp; Internship Experience</h2>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Full-Duplex Speech Language Model Post-Training</span>
-          <span class="entry-date">2026</span>
-        </div>
-        <div class="entry-sub">First-Author Research, Sun Yat-sen University</div>
-        <ul class="detail-list">
-          <li>
-            <strong>Mechanism Diagnosis:</strong> Ran read-only gradient and activation probes across all 337 adapted modules of Moshi, uncovering three root causes of full-duplex PEFT failure: temporal gradient dilution (93.95% outside the 1 s decision window), output-side capability leakage vs. input-side feature collapse, and a flipping gradient-norm imbalance between interruption and backchannel branches.
-          </li>
-          <li>
-            <strong>Method &amp; Deployment:</strong> Proposed <em>Balanced Sym-OutNull</em>, combining decision-window semantic focus, 337-module output null-space protection, and norm-balanced symmetric updates with a master-precision AdamW step guard. Reached <strong>71.85% interaction F1</strong> (284 ms median stopping latency) on 200 unseen-speaker pairs (+7.38 pp over Vanilla, +12.16 pp over KL-Reg, +16.05 pp over InNull; Holm-significant) while retaining near-base unconditional SpokenQA (28.26% vs. 28.46%) and zero extra folded latency (21.83 ms/frame on A800).
-          </li>
-        </ul>
+    <!-- ===== RESEARCH & INTERNSHIP ===== -->
+    <section id="experience" class="reveal">
+      <div class="section-header">
+        <h2>Research &amp; Internship Experience</h2>
       </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Coohom Frontier Research Institute</span>
-          <span class="entry-date">Jul. 2026 – Dec. 2026</span>
+      <div class="timeline">
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-title">Full-Duplex Speech Language Model Post-Training</span>
+            <span class="exp-date">2026</span>
+          </div>
+          <div class="exp-sub">First-Author Research · Sun Yat-sen University</div>
+          <ul class="exp-list">
+            <li>
+              <strong>Mechanism Diagnosis:</strong> Ran read-only gradient and activation probes across all 337 adapted modules of Moshi, uncovering three root causes of full-duplex PEFT failure: temporal gradient dilution (93.95% outside the 1 s decision window), output-side capability leakage vs. input-side feature collapse, and a flipping gradient-norm imbalance between interruption and backchannel branches.
+            </li>
+            <li>
+              <strong>Method &amp; Deployment:</strong> Proposed <em>Balanced Sym-OutNull</em>, combining decision-window semantic focus, 337-module output null-space protection, and norm-balanced symmetric updates with a master-precision AdamW step guard. Reached <strong>71.85% interaction F1</strong> (284 ms median stopping latency) on 200 unseen-speaker pairs (+7.38 pp over Vanilla, +12.16 pp over KL-Reg, +16.05 pp over InNull; Holm-significant) while retaining near-base unconditional SpokenQA (28.26% vs. 28.46%) and zero extra folded latency (21.83 ms/frame on A800).
+            </li>
+          </ul>
         </div>
-        <div class="entry-sub">Multimodal LLM Research Intern (Advisor: Chief Scientist Zihan Zhou)</div>
-        <ul class="detail-list">
-          <li>
-            <strong>Multimodal On-Policy Distillation:</strong> Contributed to Visual-Advantage On-Policy Distillation (VA-OPD) on Qwen3-VL (<em>NeurIPS 2026</em>), leading theoretical analysis of the distillation objective and constructing multi-benchmark reasoning evaluations to mitigate visual supervision dilution in long-sequence generation.
-          </li>
-        </ul>
+
+        <div class="exp-card">
+          <div class="exp-header">
+            <span class="exp-title">Coohom Frontier Research Institute</span>
+            <span class="exp-date">Jul. 2026 – Dec. 2026</span>
+          </div>
+          <div class="exp-sub">Multimodal LLM Research Intern (Advisor: Chief Scientist Zihan Zhou)</div>
+          <ul class="exp-list">
+            <li>
+              <strong>Multimodal On-Policy Distillation:</strong> Contributed to Visual-Advantage On-Policy Distillation (VA-OPD) on Qwen3-VL (<em>NeurIPS 2026</em>), leading theoretical analysis of the distillation objective and constructing multi-benchmark reasoning evaluations to mitigate visual supervision dilution in long-sequence generation.
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- ===== TECHNICAL TOOLBELT ===== -->
-    <section>
-      <h2>Technical Toolbelt</h2>
-      <div class="toolbelt">
+    <section id="skills" class="reveal">
+      <div class="section-header">
+        <h2>Technical Toolbelt</h2>
+      </div>
+      <div class="tool-grid">
         <div class="tool-card">
-          <div class="tool-card-title">Speech &amp; LLM Post-Training</div>
-          <ul>
-            <li>Full-Duplex Turn-Taking</li>
-            <li>On-Policy &amp; Self-Distillation</li>
-            <li>RLHF / DPO &amp; LoRA Alignment</li>
-            <li>Moshi, Qwen3 &amp; Qwen3-VL</li>
-          </ul>
+          <div class="tool-title">Speech &amp; LLM Post-Training</div>
+          <div class="tool-tags">
+            <span class="skill-chip">Full-Duplex Turn-Taking</span>
+            <span class="skill-chip">On-Policy &amp; Self-Distillation</span>
+            <span class="skill-chip">RLHF / DPO</span>
+            <span class="skill-chip">LoRA Alignment</span>
+            <span class="skill-chip">Moshi / Qwen3 / Qwen3-VL</span>
+          </div>
         </div>
         <div class="tool-card">
-          <div class="tool-card-title">Mathematical Foundations</div>
-          <ul>
-            <li>Null-Space &amp; Gradient Surgery</li>
-            <li>Stochastic Dynamic Programming</li>
-            <li>Partially Observable MDPs</li>
-            <li>Stackelberg &amp; Convex Optimization</li>
-          </ul>
+          <div class="tool-title">Mathematical Foundations</div>
+          <div class="tool-tags">
+            <span class="skill-chip">Null-Space &amp; Gradient Surgery</span>
+            <span class="skill-chip">Stochastic Dynamic Programming</span>
+            <span class="skill-chip">Partially Observable MDPs</span>
+            <span class="skill-chip">Stackelberg &amp; Convex Opt.</span>
+          </div>
         </div>
         <div class="tool-card">
-          <div class="tool-card-title">Engineering &amp; Evaluation</div>
-          <ul>
-            <li>PyTorch, Transformers &amp; TRL</li>
-            <li>DeepSpeed / FSDP Training</li>
-            <li>Real-Time Edge Acceleration</li>
-            <li>Bootstrap &amp; McNemar Audits</li>
-          </ul>
+          <div class="tool-title">Engineering &amp; Evaluation</div>
+          <div class="tool-tags">
+            <span class="skill-chip">PyTorch / Transformers / TRL</span>
+            <span class="skill-chip">DeepSpeed / FSDP</span>
+            <span class="skill-chip">Real-Time Edge Acceleration</span>
+            <span class="skill-chip">Bootstrap &amp; McNemar Audits</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== EDUCATION ===== -->
-    <section>
-      <h2>Education</h2>
-
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">Sun Yat-sen University (SYSU)</span>
-          <span class="entry-date">Sep. 2024 – Jun. 2027 (Expected)</span>
+    <!-- ===== EDUCATION & HONORS ===== -->
+    <section id="education" class="reveal">
+      <div class="section-header">
+        <h2>Education &amp; Selected Honors</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="exp-header">
+            <span class="exp-title">Sun Yat-sen University (SYSU)</span>
+            <span class="exp-date">Sep. 2024 – Jun. 2027 (Expected)</span>
+          </div>
+          <div class="exp-sub" style="margin-bottom: 0;">
+            M.S. in Computer Science and Technology, School of Artificial Intelligence · Zhuhai, China · <strong>National Scholarship (2026)</strong>
+          </div>
         </div>
-        <div class="entry-sub">
-          M.S. in Computer Science and Technology, School of Artificial Intelligence · Zhuhai, China · <span class="highlight">National Scholarship (2026)</span>
+
+        <div class="edu-card">
+          <div class="exp-header">
+            <span class="exp-title">South China University of Technology (SCUT)</span>
+            <span class="exp-date">Sep. 2020 – Jun. 2024</span>
+          </div>
+          <div class="exp-sub">
+            B.E. in Industrial Engineering · Guangzhou, China · <strong>Rank: 1st in Major</strong>
+          </div>
+          <div style="font-size: 13.8px; color: var(--muted);">
+            <em>Core Coursework:</em> Operations Research, Stochastic Dynamic Programming, Convex Optimization, Linear Programming, Game Theory.
+          </div>
         </div>
       </div>
 
-      <div class="entry">
-        <div class="entry-header">
-          <span class="entry-title">South China University of Technology (SCUT)</span>
-          <span class="entry-date">Sep. 2020 – Jun. 2024</span>
-        </div>
-        <div class="entry-sub">
-          B.E. in Industrial Engineering · Guangzhou, China · <span class="highlight">Rank: 1st in Major</span>
-        </div>
-        <div class="entry-sub" style="font-size: 13.8px;">
-          <em>Core Coursework:</em> Operations Research, Stochastic Dynamic Programming, Convex Optimization, Linear Programming, Game Theory.
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== HONORS & AWARDS ===== -->
-    <section>
-      <h2>Selected Honors &amp; Awards</h2>
-      <ul class="detail-list" style="margin-top: 0;">
-        <li><strong>National Scholarship for Graduate Students</strong> · Sun Yat-sen University (2026)</li>
-        <li><strong>Best Paper Award</strong> (Hengfeng Gong, <strong>Zhiheng Wang</strong>, et al.) · GIIC 2025 (2025)</li>
-        <li><strong>GAC Scholarship</strong> (1st in Major, RMB 20,000) · South China University of Technology (2023)</li>
+      <ul class="award-list" style="margin-top: 16px;">
+        <li class="award-item">
+          <span><strong>National Scholarship for Graduate Students</strong> · Sun Yat-sen University</span>
+          <span class="exp-date">2026</span>
+        </li>
+        <li class="award-item">
+          <span><strong>Best Paper Award</strong> (Hengfeng Gong, <strong>Zhiheng Wang</strong>, et al.) · GIIC 2025</span>
+          <span class="exp-date">2025</span>
+        </li>
+        <li class="award-item">
+          <span><strong>GAC Scholarship</strong> (1st in Major, RMB 20,000) · South China University of Technology</span>
+          <span class="exp-date">2023</span>
+        </li>
       </ul>
     </section>
 
     <footer>
-      Zhiheng Wang · Guangdong, China · Last updated Dec 2026
+      Zhiheng Wang · wangzhh256@mail2.sysu.edu.cn · Guangdong, China · Updated Dec 2026
     </footer>
-  </div>
+  </main>
+
+  <div class="toast" id="toast">Email copied to clipboard!</div>
+
+  <script>
+    // 1. Reading progress bar
+    const progressBar = document.getElementById('progressBar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = percent + '%';
+    }, { passive: true });
+
+    // 2. Scroll reveal animations
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+      revealEls.forEach((el) => observer.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add('visible'));
+    }
+
+    // 3. Publication category filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const pubCards = document.querySelectorAll('.pub-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        pubCards.forEach((card) => {
+          const tags = card.dataset.tags || '';
+          if (filter === 'all' || tags.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Copy email with toast feedback
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    copyBtn.addEventListener('click', () => {
+      const email = 'wangzhh256@mail2.sysu.edu.cn';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(email);
+      }
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+
+    // 5. Dark / Light theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    themeToggle.addEventListener('click', () => {
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+      htmlEl.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      themeToggle.textContent = isDark ? 'Dark' : 'Light';
+    });
+  </script>
 </body>
 </html>
